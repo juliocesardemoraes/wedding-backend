@@ -1,0 +1,67 @@
+// Master list of permissions. Roles are rows in the DB; the Administrador marks which of these each role gets.
+// GET /api/permissions serves this list. System roles (is_system) implicitly hold every key.
+
+export const PERMISSIONS = [
+	{ key: 'dashboard.view', group: 'Dashboard', label: 'Ver dashboard' },
+	{ key: 'lancamentos.view', group: 'Lançamentos', label: 'Ver lançamentos de produção' },
+	{ key: 'lancamentos.view_all', group: 'Lançamentos', label: 'Ver lançamentos de TODOS os usuários (não só os próprios)' },
+	{ key: 'lancamentos.create', group: 'Lançamentos', label: 'Criar novo lançamento' },
+	{ key: 'lancamentos.edit', group: 'Lançamentos', label: 'Editar RT aberto (turno, unidade, equipe e ocorrências) — as produções usam "Editar produção"' },
+	{ key: 'lancamentos.finalize', group: 'Lançamentos', label: 'Concluir o próprio RT' },
+	{ key: 'lancamentos.finalize_others', group: 'Lançamentos', label: 'Concluir RT de outro responsável' },
+	{ key: 'lancamentos.assign', group: 'Lançamentos', label: 'Escolher o responsável ao abrir um RT' },
+	{ key: 'lancamentos.correct', group: 'Lançamentos', label: 'Corrigir RT concluído (editar RT, equipe, ocorrências e produções; adicionar produção manual)' },
+	{ key: 'lancamentos.delete', group: 'Lançamentos', label: 'Excluir lançamento (com justificativa)' },
+	{ key: 'turno.obrigatorio', group: 'Lançamentos', label: 'Precisa INICIAR O TURNO antes de movimentar estoque, lançar ou assumir produção (não vale para o Administrador)' },
+	{ key: 'productions.view', group: 'Produção', label: 'Ver todas as produções' },
+	{ key: 'productions.create', group: 'Produção', label: 'Adicionar produção' },
+	{ key: 'productions.edit', group: 'Produção', label: 'Editar as próprias produções (RT aberto)' },
+	{ key: 'productions.delete', group: 'Produção', label: 'Excluir as próprias produções (RT aberto)' },
+	{ key: 'productions.others', group: 'Produção', label: 'Editar/excluir produção de outro operador (junto com Editar/Excluir produção)' },
+	{ key: 'estoque.view', group: 'Estoque', label: 'Ver estoque (saldos e histórico)' },
+	{ key: 'estoque.manage', group: 'Estoque', label: 'Registrar entradas, saídas e transferências de estoque' },
+	{ key: 'estoque.corrigir', group: 'Estoque', label: 'Corrigir os próprios lançamentos do estoque (quantidade, item, fornecedor e condição de uma Entrada/Saída manual)' },
+	{ key: 'estoque.corrigir_outros', group: 'Estoque', label: 'Corrigir lançamentos do estoque feitos por outros usuários' },
+	{ key: 'estoque.items', group: 'Estoque', label: 'Editar/excluir itens (linhas) do estoque' },
+	{ key: 'estoque.conferir', group: 'Estoque', label: 'Conferir estoque (contagem, rascunho e documento da conferência)' },
+	{ key: 'estoque.conferir_ajuste', group: 'Estoque', label: 'Ajustar o saldo pela contagem da conferência' },
+	{ key: 'custos.view', group: 'Custos', label: 'Ver custos (módulo Custeio, valores das compras, custo do RT e relatórios de custo)' },
+	{ key: 'custos.config', group: 'Custos', label: 'Configurar o custeio (regras, descarga/comissão, compradores, departamentos, custos indiretos e formação de preço)' },
+	{ key: 'custos.lancar', group: 'Custos', label: 'Lançar custos (valor, frete, descarga e comissão da Compra; informar/corrigir custo e dividir frete do documento)' },
+	{ key: 'estoque.compra', group: 'Estoque', label: 'Lançar entrada por Compra (motivo Compra na Entrada do estoque)' },
+	{ key: 'estoque.config', group: 'Estoque', label: 'Configurações do estoque (campos da Entrada/Saída de cada estoque)' },
+	{ key: 'estoque.resumo', group: 'Estoque', label: 'Configurar o Resumo do estoque (indicadores da tela inicial do Estoque)' },
+	{ key: 'reports.view', group: 'Relatórios', label: 'Ver relatórios' },
+	{ key: 'reports.export', group: 'Relatórios', label: 'Exportar relatórios' },
+	{ key: 'planning.view', group: 'Planejamento', label: 'Ver planejamento' },
+	{ key: 'planning.manage', group: 'Planejamento', label: 'Criar/editar planejamento (meta e data), reabrir produção incompleta' },
+	{ key: 'planning.assume_others', group: 'Planejamento', label: 'Assumir/operar produção planejada no RT de outro responsável' },
+	{ key: 'planning.link', group: 'Planejamento', label: 'Vincular RT (em andamento ou concluído) a um planejamento e ajustar o horário do RT' },
+	{ key: 'planning.status', group: 'Planejamento', label: 'Alterar manualmente o status do planejamento' },
+	{ key: 'manutencao.view', group: 'Manutenção', label: 'Ver o Painel de Manutenção e os chamados' },
+	{ key: 'manutencao.abrir', group: 'Manutenção', label: 'Abrir chamado de manutenção' },
+	{ key: 'manutencao.atender', group: 'Manutenção', label: 'Confirmar, iniciar e concluir chamados (inclui baixa das peças e a prioridade)' },
+	{ key: 'manutencao.cadastros', group: 'Manutenção', label: 'Cadastrar máquinas, componentes e peças' },
+	{ key: 'manutencao.agenda', group: 'Manutenção', label: 'Agenda e Calendário: ver, criar tarefas/eventos para si e para o Perfil Mecânico, assumir e concluir' },
+	{ key: 'manutencao.agenda_atribuir', group: 'Manutenção', label: 'Agenda: atribuir tarefas a um mecânico específico e corrigir/concluir tarefas de outros' },
+	{ key: 'manutencao.corrigir', group: 'Manutenção', label: 'Corrigir chamados (descrição, causa, serviço, tempo de parada, situação final) e tarefas (título, descrição, horário)' },
+	{ key: 'manutencao.gerenciar', group: 'Manutenção', label: 'Editar, reabrir, cancelar a qualquer momento e excluir chamados e tarefas (inclui peças e prazo)' },
+	{ key: 'manutencao.config', group: 'Manutenção', label: 'Configurações da Manutenção (causas, prazos por urgência, responsáveis alternativos, alerta de compra)' },
+	{ key: 'catalog.view', group: 'Cadastros', label: 'Ver cadastros' },
+	{ key: 'catalog.manage', group: 'Cadastros', label: 'Gerenciar cadastros (produtos, linhas, turnos, etc.)' },
+	{ key: 'users.view', group: 'Administração', label: 'Ver usuários' },
+	{ key: 'users.manage', group: 'Administração', label: 'Gerenciar usuários (sem ser Administrador: não cria/edita Administradores nem muda o próprio perfil)' },
+	{ key: 'roles.view', group: 'Administração', label: 'Ver perfis e permissões' },
+	{ key: 'roles.manage', group: 'Administração', label: 'Gerenciar perfis e permissões' },
+	{ key: 'perfil.ver_como', group: 'Administração', label: 'Ver o sistema como outro perfil (em Meu Perfil) — nunca como Administrador' },
+	{ key: 'audit.view', group: 'Administração', label: 'Ver o Registro de Auditoria' },
+	{ key: 'profile.view', group: 'Meu Perfil', label: 'Ver e editar o próprio perfil (Meu Perfil)' },
+	{ key: 'locked.edit', group: 'Administração', label: 'Editar campos travados (Responsável, etc.)' },
+] as const
+
+export type PermissionKey = (typeof PERMISSIONS)[number]['key']
+
+export const PERMISSION_KEYS: readonly PermissionKey[] = PERMISSIONS.map((p) => p.key)
+
+const KEY_SET: ReadonlySet<string> = new Set(PERMISSION_KEYS)
+export const isPermissionKey = (key: string): key is PermissionKey => KEY_SET.has(key)

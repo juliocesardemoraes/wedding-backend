@@ -1,0 +1,36 @@
+FROM oven/bun AS build
+
+WORKDIR /app
+
+# Cache packages installation
+COPY package.json package.json
+COPY bun.lock bun.lock
+
+RUN bun install
+
+# tsconfig.json is required: without experimentalDecorators the bundler emits TC39 decorators,
+# which TypeORM's @Entity/@Column cannot handle ("undefined is not an object (evaluating 'object.constructor')").
+COPY tsconfig.json tsconfig.json
+COPY ./src ./src
+
+ENV NODE_ENV=production
+
+RUN bun build \
+	--compile \
+	--minify-whitespace \
+	--minify-syntax \
+	--outfile server \
+	src/index.ts
+
+FROM gcr.io/distroless/base
+
+WORKDIR /app
+
+COPY --from=build /app/server server
+
+ENV NODE_ENV=production
+
+CMD ["./server"]
+
+# The app listens on PORT (default 3001).
+EXPOSE 3001

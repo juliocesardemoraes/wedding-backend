@@ -1,0 +1,32 @@
+{
+  "name": "mrcook-producao-backend-v2",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun run --watch src/index.ts",
+    "start": "bun src/index.ts",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit",
+    "typeorm": "bun ./node_modules/typeorm/cli.js",
+    "migration:create": "bun run typeorm migration:create",
+    "migration:generate": "bun run typeorm migration:generate -d src/config/database.ts",
+    "migration:run": "bun run typeorm migration:run -d src/config/database.ts",
+    "migration:revert": "bun run typeorm migration:revert -d src/config/database.ts",
+    "migration:show": "bun run typeorm migration:show -d src/config/database.ts"
+  },
+  "dependencies": {
+    "@elysia/cors": "2.0.0-rc.1",
+    "@elysia/jwt": "2.0.0-rc.0",
+    "@elysia/openapi": "2.0.0-rc.2",
+    "elysia": "2.0.0-rc.9",
+    "pg": "^8.23.1",
+    "reflect-metadata": "^0.2.2",
+    "typeorm": "1.1.4"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "@types/pg": "^8.23.1",
+    "typescript": "^7.1.2"
+  }
+}
