@@ -1,18 +1,16 @@
-import './config/timezone' // must stay first
-import { env } from './config/env'
-import { closeDatabase, initDatabase } from './config/database'
 import { app } from './app'
+import { AppDataSource } from './config/database'
+import { env } from './config/env'
 
-await initDatabase()
+await AppDataSource.initialize()
 app.listen(env.PORT)
 
-console.log(`Mr.Cook Produção API v2 on http://localhost:${env.PORT}/api/health`)
+console.log(`Wedding API on http://localhost:${env.PORT}/api`)
 
-async function shutdown(signal: string) {
-	console.log(`${signal} received, shutting down`)
+async function shutdown() {
 	await app.stop()
-	await closeDatabase()
+	await AppDataSource.destroy()
 	process.exit(0)
 }
-process.on('SIGINT', () => void shutdown('SIGINT'))
-process.on('SIGTERM', () => void shutdown('SIGTERM'))
+process.on('SIGINT', shutdown)
+process.on('SIGTERM', shutdown)
